@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظة المطور | مطور برمجيات محترف</title>
+    
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">مطور.برمجة</div>
+    <nav>
+        <a href="#about">عني</a>
+        <a href="#skills">المهارات</a>
+        <a href="#projects">المشاريع</a>
+        <a href="#contact">اتصل بي</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>مرحباً، أنا مطور برمجيات شغوف</h1>
+    <p>أقوم بتحويل الأفكار المعقدة إلى حلول رقمية أنيقة وعالية الأداء.</p>
+</section>
+
+<section id="skills">
+    <h2 style="text-align: center; margin-bottom: 2rem;">المهارات التقنية</h2>
+    <div class="grid">
+        <div class="card"><h3>تطوير الواجهات</h3><p>React, Vue, HTML5, CSS3</p></div>
+        <div class="card"><h3>الخلفية (Backend)</h3><p>Node.js, Python, PostgreSQL</p></div>
+        <div class="card"><h3>أدوات العمل</h3><p>Git, Docker, AWS, Figma</p></div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 style="text-align: center; margin-bottom: 2rem;">أبرز المشاريع</h2>
+    <div class="grid">
+        <div class="card"><h3>منصة التجارة الإلكترونية</h3><p>نظام متكامل لإدارة المبيعات والمخزون.</p></div>
+        <div class="card"><h3>تطبيق إدارة المهام</h3><p>تطبيق ويب لزيادة الإنتاجية وتنظيم الوقت.</p></div>
+        <div class="card"><h3>لوحة تحكم بيانات</h3><p>تحليل البيانات اللحظي باستخدام الرسوم البيانية.</p></div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 style="text-align: center; margin-bottom: 2rem;">تواصل معي</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="الاسم الكريم" required>
+        <span class="error" id="nameError">يرجى إدخال اسم صحيح</span>
+        
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+        <span class="error" id="emailError">يرجى إدخال بريد إلكتروني صحيح</span>
+        
+        <textarea id="message" rows="5" placeholder="رسالتك هنا..." required></textarea>
+        <button type="submit">إرسال الرسالة</button>
+    </form>
+</section>
+
+<footer style="text-align: center; padding: 2rem; background: var(--dark); color: white;">
+    <p>&copy; ٢٠٢٤ جميع الحقوق محفوظة للمطور</p>
+</footer>
+
+<script>
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isValid = true;
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        
+        if(name.value.length < 3) {
+            document.getElementById('nameError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('nameError').style.display = 'none';
+        }
+
+        if(!email.value.includes('@')) {
+            document.getElementById('emailError').style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById('emailError').style.display = 'none';
+        }
+
+        if(isValid) {
+            alert('شكراً لتواصلك! تم استلام رسالتك.');
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+</html>
